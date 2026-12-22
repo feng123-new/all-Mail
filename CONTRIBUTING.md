@@ -108,6 +108,20 @@ Do not commit:
 - generated build output unless a release workflow requires it;
 - database dumps or runtime volumes.
 
+## Offline documentation links
+
+In a Python 3.12 virtual environment, install the pinned checker once:
+
+```sh
+python3 -m pip install --only-binary=:all: --no-deps --require-hashes -r scripts/requirements-docs.txt
+npm run check:docs-links
+```
+
+The check also runs before the root `npm run check`. It checks tracked public
+documentation, resolves relative links and images, and reports missing targets
+with their source lines. Stage new assets before testing. External URLs and
+heading fragments are skipped, so validation works offline after setup.
+
 ## Review checklist
 
 Before requesting review, confirm:
